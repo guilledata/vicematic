@@ -1,0 +1,107 @@
+/* Escenas ilustradas. --p es el avance del scroll (0 a 1) y lo pone escenas.js; sin él, todo queda en su lugar. */
+
+/* Mosaico: seis viñetas que entran cada una desde su lado */
+.mosaico { padding: 0; height: 118svh; }
+.animado .mosaico { height: 210svh; }
+.mosaico-fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.pieza { position: absolute; }
+.animado .pieza { --e: clamp(0, (1 - var(--p, 1) * 1.9), 1); transform: translate(calc(var(--dx) * var(--e) * var(--e) * 46vw), calc(var(--dy) * var(--e) * var(--e) * 46vh)); will-change: transform; }
+.pieza img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 60%); }
+.animado .pieza img:first-child { transform: scale(1.22) translateY(calc((var(--p, .5) - .5) * -13%)); }
+.p3 { --foco: 50% 46%; }
+.p4 { --foco: 50% 80%; }
+.p5 { --foco: 50% 28%; }
+.cruza { position: absolute; left: 50%; max-width: none; translate: -50% 0; }
+.pieza .heli { top: 26%; width: 82%; }
+.pieza .yate { bottom: 24%; width: 104%; }
+.pieza .croco { bottom: 9%; width: 88%; }
+.animado .cruza { transform: translateX(calc((1 - var(--p, 1)) * 60%)); }
+.p1 { left: 0%; top: 0%; width: 46%; height: 22%; clip-path: polygon(calc(0.00% + 0px) calc(0.00% + 0px), calc(100.00% - 3px) calc(0.00% + 0px), calc(86.96% - 3px) calc(100.00% - 3px), calc(0.00% + 0px) calc(77.27% - 3px)); --dx: -1; --dy: -1; }
+.p2 { left: 40%; top: 0%; width: 60%; height: 22%; clip-path: polygon(calc(10.00% + 3px) calc(0.00% + 0px), calc(100.00% - 0px) calc(0.00% + 0px), calc(100.00% - 0px) calc(63.64% - 3px), calc(0.00% + 3px) calc(100.00% - 3px)); --dx: 1; --dy: -1; }
+.p3 { left: 0%; top: 17%; width: 66%; height: 57%; clip-path: polygon(calc(0.00% + 0px) calc(0.00% + 3px), calc(60.61% - 3px) calc(8.77% + 3px), calc(100.00% - 3px) calc(2.63% + 3px), calc(90.91% - 3px) calc(85.96% - 3px), calc(0.00% + 0px) calc(100.00% - 3px)); --dx: -1; --dy: 0; }
+.p5 { left: 62.46%; top: 14%; width: 37.54%; height: 34%; clip-path: polygon(calc(9.43% + 3px) calc(13.24% + 3px), calc(100.00% - 0px) calc(0.00% + 3px), calc(100.00% - 0px) calc(100.00% - 3px), calc(0.00% + 3px) calc(95.59% - 3px)); --dx: 1; --dy: 0; }
+.p4 { left: 60%; top: 46.5%; width: 40%; height: 19.5%; clip-path: polygon(calc(6.15% + 3px) calc(0.00% + 3px), calc(100.00% - 0px) calc(7.69% + 3px), calc(100.00% - 0px) calc(72.82% - 3px), calc(0.00% + 3px) calc(100.00% - 3px)); --dx: 1; --dy: 0; }
+.p6 { left: 0%; top: 60.7%; width: 100%; height: 39.3%; clip-path: polygon(calc(0.00% + 0px) calc(33.84% + 3px), calc(60.00% - 3px) calc(13.49% + 3px), calc(100.00% - 0px) calc(0.00% + 3px), calc(100.00% - 0px) calc(100.00% - 0px), calc(0.00% + 0px) calc(100.00% - 0px)); --dx: 0; --dy: 1; }
+@media (min-width: 760px) {
+  .p1 { left: 0%; top: 0%; width: 30%; height: 54%; clip-path: polygon(calc(0.00% + 0px) calc(0.00% + 0px), calc(100.00% - 3px) calc(0.00% + 0px), calc(88.27% - 3px) calc(81.48% - 3px), calc(0.00% + 0px) calc(100.00% - 3px)); --dx: -1; --dy: -1; }
+  .p2 { left: 0%; top: 44%; width: 26.48%; height: 56%; clip-path: polygon(calc(0.00% + 0px) calc(17.86% + 3px), calc(100.00% - 3px) calc(0.00% + 3px), calc(83.08% - 3px) calc(100.00% - 0px), calc(0.00% + 0px) calc(100.00% - 0px)); --dx: -1; --dy: 1; }
+  .p3 { left: 22%; top: 0%; width: 40%; height: 100%; clip-path: polygon(calc(20.00% + 3px) calc(0.00% + 0px), calc(100.00% - 3px) calc(0.00% + 0px), calc(85.00% - 3px) calc(100.00% - 0px), calc(0.00% + 3px) calc(100.00% - 0px)); --dx: 0; --dy: -1; }
+  .p4 { left: 59.6%; top: 0%; width: 40.4%; height: 40%; clip-path: polygon(calc(5.94% + 3px) calc(0.00% + 0px), calc(100.00% - 0px) calc(0.00% + 0px), calc(100.00% - 0px) calc(75.00% - 3px), calc(0.00% + 3px) calc(100.00% - 3px)); --dx: 1; --dy: -1; }
+  .p5 { left: 56%; top: 34.7%; width: 25%; height: 65.3%; clip-path: polygon(calc(14.40% + 3px) calc(8.12% + 3px), calc(100.00% - 3px) calc(0.00% + 3px), calc(84.00% - 3px) calc(100.00% - 0px), calc(0.00% + 3px) calc(100.00% - 0px)); --dx: 0; --dy: 1; }
+  .p6 { left: 77%; top: 30%; width: 23%; height: 70%; clip-path: polygon(calc(17.39% + 3px) calc(6.71% + 3px), calc(100.00% - 0px) calc(0.00% + 3px), calc(100.00% - 0px) calc(100.00% - 0px), calc(0.00% + 3px) calc(100.00% - 0px)); --dx: 1; --dy: 1; }
+}
+
+/* Trozos detrás del texto del stat */
+.stat-texto { position: relative; isolation: isolate; padding: clamp(28px, 5vw, 64px) 0; }
+.trozos { position: absolute; z-index: -1; inset: 0 -12% 0 calc(var(--lado) * -1); opacity: .44; -webkit-mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); mask-composite: intersect; }
+.trozos i { position: absolute; inset: 0; background: 50% 60% / cover; transition: clip-path .7s cubic-bezier(.65, 0, .2, 1); }
+.trozos i:nth-child(1) { --a: polygon(0 0, 46% 0, 38% 47%, 0 39%); --c: polygon(0 0, 0 0, 0 39%, 0 39%); }
+.trozos i:nth-child(2) { --a: polygon(47% 0, 100% 0, 100% 36%, 39% 47%); --c: polygon(47% 0, 100% 0, 100% 0, 47% 0); }
+.trozos i:nth-child(3) { --a: polygon(0 40%, 38% 48%, 30% 100%, 0 100%); --c: polygon(0 100%, 30% 100%, 30% 100%, 0 100%); }
+.trozos i:nth-child(4) { --a: polygon(39% 48%, 100% 37%, 100% 100%, 31% 100%); --c: polygon(100% 37%, 100% 37%, 100% 100%, 100% 100%); }
+.trozos i { clip-path: var(--c); }
+.trozos.abierta i { clip-path: var(--a); }
+.trozos.abierta i.cerrado { clip-path: var(--c); }
+
+/* Uno, dos, tres: viñetas inclinadas con un recorte real de la app */
+.ruta { counter-reset: paso; list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 48px; }
+.ruta li { counter-increment: paso; display: grid; gap: 10px; align-content: start; }
+.ruta p, .tarjeta p { color: var(--suave); }
+.vineta { position: relative; aspect-ratio: 5 / 4; margin-bottom: 14px; }
+.vineta::before { content: counter(paso); position: absolute; z-index: 2; left: 9%; top: -4%; font: 400 104px/1 Titular, Impact, sans-serif; color: var(--rosa); text-shadow: 0 6px 24px #07080fcc; }
+.vineta .escena { width: 100%; height: 100%; object-fit: cover; clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
+.vineta .recorte { position: absolute; left: 13%; bottom: 9%; width: 78%; border-radius: 14px; box-shadow: 0 0 0 1px #ffffff1f, 0 18px 40px #000a; }
+.animado .vineta .escena { transition: clip-path .9s cubic-bezier(.2, .7, .2, 1); object-position: 50% calc(20% + var(--p, .5) * 60%); }
+.animado .vineta .recorte { transition: opacity .5s .35s, transform .7s .35s cubic-bezier(.2, .7, .2, 1); }
+.animado li:not(.abierta) .escena { clip-path: polygon(9% 0, 9% 0, 0 100%, 0 100%); }
+.animado li:not(.abierta) .recorte { opacity: 0; transform: translateY(24px); }
+@media (min-width: 820px) {
+  .ruta { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .ruta li { padding-right: 32px; }
+  .vineta { width: calc(100% + 32px); margin-right: -32px; }
+  .vineta .escena { clip-path: polygon(9% 0, 100% 0, 91.8% 100%, .8% 100%); }
+  .ruta li:nth-child(2) .escena, .ruta li:nth-child(2) .recorte { transition-delay: .15s, .5s; }
+  .ruta li:nth-child(3) .escena, .ruta li:nth-child(3) .recorte { transition-delay: .3s, .65s; }
+}
+
+/* Misiones y datos: dos tarjetas con la ilustración arriba */
+.dos { display: grid; gap: 28px; }
+.tarjeta { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 16px; align-content: start; padding: clamp(180px, 20vw, 250px) clamp(22px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px); border-radius: 28px; background: var(--panel); }
+.tarjeta .escena { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: clamp(250px, 27vw, 340px); object-fit: cover; object-position: 50% 45%; -webkit-mask: linear-gradient(#000 45%, #0000); mask: linear-gradient(#000 45%, #0000); }
+.tarjeta p:last-child { margin-top: 8px; }
+.animado .tarjeta { transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .6s; }
+.animado .tarjeta .escena { transform: scale(1.16) translateY(calc((var(--p, .5) - .5) * -12%)); }
+.animado .tarjeta:not(.abierta) { opacity: 0; transform: translateY(56px); }
+@media (min-width: 820px) {
+  .dos { grid-template-columns: 1fr 1fr; }
+  .tarjeta:nth-child(2) { transition-delay: .12s; }
+}
+
+/* Con qué está hecha: la ciudad difuminada detrás, sin orillas */
+.hecha { position: relative; isolation: isolate; padding-block: clamp(110px, 15vw, 210px); }
+.niebla { position: absolute; z-index: -1; inset: 0; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 26% 74%, #0000); mask: linear-gradient(#0000, #000 26% 74%, #0000); }
+.niebla img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; filter: blur(10px) saturate(1.15) brightness(.5); scale: 1.2; }
+.animado .niebla img { transform: translateY(calc((var(--p, .5) - .5) * -14%)); }
+.hecha .piezas div { border-color: #ffffff2e; }
+.hecha .piezas dd { color: #e6dcf0; }
+
+/* Cierre: paseo de noche por la costa */
+.paseo { padding: 0; height: 100svh; margin-top: clamp(20px, 6vw, 80px); }
+.animado .paseo { height: 220svh; }
+.paseo-fijo { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 18%); mask: linear-gradient(#0000, #000 18%); }
+.capa { position: absolute; inset: 0; }
+.capa img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.animado .capa img { transform: scale(calc(1 + var(--z) * var(--p, 0))); transform-origin: 50% 55%; will-change: transform; }
+.base { --z: .06; }
+.frente { --z: .2; }
+.vehiculo { position: absolute; z-index: 2; left: 50%; max-width: none; translate: -50% 0; }
+.vehiculo.heli { top: 47%; left: 76%; width: min(330px, 40vw); }
+@media (min-width: 760px) { .vehiculo.heli { top: 17%; left: 82%; } }
+.vehiculo.deportivo { left: 78%; bottom: 13%; width: min(430px, 50vw); }
+.vehiculo.convertible { bottom: 3%; width: min(760px, 92vw); filter: drop-shadow(0 18px 16px #000a); }
+.animado .vehiculo.heli { transform: translate(calc((1 - var(--p, 1)) * 60vw), calc((var(--p, 1) - 1) * -8vh)) rotate(-4deg); }
+.animado .vehiculo.deportivo { transform: translateX(calc((.68 - var(--p, .68)) * 300vw)); }
+.animado .vehiculo.convertible { transform: translateX(calc((1 - min(1, var(--p, 1) * 1.45)) * 105vw)); }
+.cierre { position: absolute; z-index: 3; inset: 14% var(--lado) auto; display: grid; justify-items: center; gap: 26px; text-align: center; }
+.cierre h2 { max-width: 13ch; font-size: clamp(46px, 7vw, 92px); text-shadow: 0 4px 40px #07080f; }
+.cierre .acciones { justify-content: center; }

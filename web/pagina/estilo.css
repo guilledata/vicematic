@@ -5,7 +5,7 @@
 :root {
   --noche: #07080f; --panel: #121423; --linea: #3f3560;
   --tinta: #fff1e4; --suave: #c9bcdd; --rosa: #ff7db4; --laguna: #4fe3da;
-  --accion: linear-gradient(100deg, #2a4bd7, #8a45c8 55%, #d6337f);
+  --boton: #ffb0d0; --negro: #14091c;
   --lado: clamp(20px, 6vw, 88px);
 }
 
@@ -27,28 +27,44 @@ h3 { font-size: 20px; font-weight: 800; line-height: 1.3; }
 .nombre { display: block; width: min(100%, 520px); height: auto; }
 .lema { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.3; }
 .acciones { display: flex; flex-wrap: wrap; gap: 14px; }
-.boton { display: inline-block; padding: 14px 28px; border-radius: 8px; background: var(--accion); color: var(--tinta); font-weight: 800; text-decoration: none; transform: skewX(-9deg); }
+/* Un solo botón: la inclinación de la app con el rosa claro. "suave" es el secundario. */
+.boton { display: inline-block; padding: 14px 28px; border: 0; border-radius: 10px; background: var(--boton); color: var(--negro); font: 800 18px/1.4 Cuerpo, system-ui, sans-serif; text-decoration: none; cursor: pointer; transform: skewX(-9deg); transition: background-color .2s, box-shadow .2s, translate .2s; }
 .boton span { display: inline-block; transform: skewX(9deg); }
-.boton.suave { background: #121423e6; box-shadow: inset 0 0 0 1.5px #ff3d9a99; }
-.boton:hover { filter: brightness(1.14); }
+.boton:hover { background: #ffc9df; translate: 0 -2px; }
+.boton:active { translate: 0; }
+.boton.suave { background: #121423e6; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--boton); }
+.boton.suave:hover { background: #3a1f45; }
 
 /* Teléfono con la app */
 .telefono { display: none; }
 @media (min-width: 1000px) {
-  .portada { grid-template-columns: minmax(0, 1fr) auto; }
+  .portada { grid-template-columns: minmax(0, 560px) auto; justify-content: center; gap: clamp(48px, 6vw, 104px); }
   .telefono { display: grid; gap: 14px; justify-items: center; }
   .telefono iframe { width: 390px; height: min(800px, calc(100svh - 120px)); min-height: 600px; border: 10px solid var(--noche); border-radius: 46px; outline: 2px solid #ff3d9a99; background: var(--noche); }
   .telefono figcaption { color: var(--tinta); }
 }
 
 /* Secciones */
-main { display: grid; gap: clamp(88px, 13vw, 160px); padding: clamp(40px, 6vw, 72px) 0; }
+main { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(88px, 13vw, 160px); padding: clamp(40px, 6vw, 72px) 0; }
 section { padding: 0 var(--lado); }
 section p { max-width: 62ch; }
-.capturas { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-block: 8px; scrollbar-color: var(--linea) transparent; }
-.capturas img { flex: none; width: min(262px, 66vw); height: auto; border-radius: 26px; scroll-snap-align: center; }
-.capturas img:first-child { margin-left: auto; }
-.capturas img:last-child { margin-right: auto; }
+
+/* Capturas. Sin JavaScript queda una fila que se desliza. */
+.capturas { padding: 0; overflow: hidden; }
+.pista { display: flex; gap: 20px; overflow-x: auto; padding: 8px var(--lado); }
+.pista figure { flex: none; width: min(262px, 62vw); }
+.pista img { width: 100%; height: auto; border-radius: 30px; box-shadow: 0 0 0 1px #ffffff14, 0 24px 60px #0009; }
+.js .pista { display: grid; justify-content: center; overflow: visible; padding: 20px 0 32px; touch-action: pan-y; cursor: grab; user-select: none; }
+.js .pista:active { cursor: grabbing; }
+.js .pista figure { grid-area: 1 / 1; will-change: transform, opacity; }
+.js .pista:focus-visible { outline-offset: -6px; }
+.mandos { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 28px); padding: 0 16px; }
+.flecha { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 10px; background: var(--boton); color: var(--negro); cursor: pointer; transform: skewX(-9deg); transition: background-color .2s; }
+.flecha:hover { background: #ffc9df; }
+.flecha svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform: skewX(9deg); }
+.leyenda { width: 340px; min-height: 5.4em; text-align: center; color: var(--suave); display: grid; align-content: center; }
+.leyenda strong { font: 400 34px/1.2 Titular, Impact, sans-serif; color: var(--tinta); }
+html:not(.js) .mandos { display: none; }
 
 /* Demostración del stat */
 .stat { display: grid; gap: 40px 72px; align-items: center; }
@@ -63,25 +79,19 @@ section p { max-width: 62ch; }
 .dias button[aria-pressed="true"] { background: linear-gradient(#ff7db4, #d6337f); }
 .ejes { display: flex; justify-content: space-between; color: var(--suave); font-size: 15px; margin-top: 8px; max-width: none; }
 .rutinas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.rutinas button { font: 800 16px/1 Cuerpo, sans-serif; color: var(--tinta); background: none; border: 1.5px solid #8a45c8; border-radius: 8px; padding: 13px 16px; cursor: pointer; }
-.rutinas button:hover { background: #8a45c833; }
+.rutinas .boton { font-size: 16px; padding: 11px 18px; }
 @media (min-width: 900px) { .stat { grid-template-columns: 5fr 7fr; } .dias { grid-template-columns: repeat(28, 1fr); gap: 4px; } }
-
-.ruta { counter-reset: paso; list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 32px; }
-.ruta li { counter-increment: paso; display: grid; gap: 8px; align-content: start; }
-.ruta li::before { content: counter(paso); font: 400 54px/1 Titular, Impact, sans-serif; color: var(--rosa); }
-.ruta p, .dos p, .piezas dd { color: var(--suave); }
-.dos { display: grid; gap: 64px; }
-.dos > div { display: grid; gap: 16px; align-content: start; }
-@media (min-width: 820px) { .ruta { grid-template-columns: repeat(3, 1fr); gap: 48px; } .dos { grid-template-columns: 1fr 1fr; } }
 
 .piezas { margin-top: 32px; max-width: 900px; }
 .piezas div { display: grid; gap: 2px 32px; padding: 16px 0; border-top: 1px solid var(--linea); }
 .piezas dt { font-weight: 800; }
-.piezas dd { margin: 0; }
+.piezas dd { margin: 0; color: var(--suave); }
 @media (min-width: 700px) { .piezas div { grid-template-columns: 240px 1fr; } }
 
-footer { padding: 56px var(--lado) 72px; background: linear-gradient(#07080f, #2b1550); display: grid; gap: 22px; color: var(--suave); }
-footer a:not(.boton) { display: inline-block; margin-right: 24px; }
+footer { padding: 40px var(--lado) 56px; display: grid; gap: 22px; color: var(--suave); }
+footer a { display: inline-block; margin-right: 24px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .paisaje img { transform: none !important; } }
+
+/* En teléfono, una semana por renglón: cada día queda cómodo para el dedo. */
+@media (max-width: 599px) { .dias { grid-template-columns: repeat(7, 1fr); } .dias button { height: 40px; } }

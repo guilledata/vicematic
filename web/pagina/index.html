@@ -9,13 +9,20 @@
 <meta property="og:title" content="VIcematic">
 <meta property="og:description" content="Tu vida real como un juego de mundo abierto. Pruébala y mira cómo funciona por detrás.">
 <link rel="icon" href="img/icono.png">
+<link rel="preload" href="letras/titular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="letras/fuerte.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="escenas.css">
+<script src="marca.js"></script>
 <script src="guion.js" defer></script>
+<script src="carrusel.js" defer></script>
+<script src="stat.js" defer></script>
+<script src="escenas.js" defer></script>
 </head>
 <body>
 <header class="portada">
   <div class="paisaje" aria-hidden="true">
-    <img src="img/costa.webp" alt="">
+    <img src="arte/atardecer.webp" srcset="arte/atardecer-chico.webp 640w, arte/atardecer.webp 1024w" sizes="(max-width: 700px) 60vw, 100vw" fetchpriority="high" alt="">
   </div>
   <div class="presenta">
     <h1><svg class="nombre" viewBox="47 -744 3250 780" role="img" aria-label="VIcematic"><defs><linearGradient id="vi" x2="1" y2="1"><stop stop-color="#5B7BFF"/><stop offset=".5" stop-color="#A66BE0"/><stop offset="1" stop-color="#FF7DB4"/></linearGradient></defs><path d="M124 0Q111 0 110 -14L77 -641Q76 -655 91 -655H217Q231 -655 231 -641L223 -274Q222 -240 220 -206Q217 -172 215 -137H217Q226 -172 235 -206Q244 -240 254 -274L362 -641Q366 -655 376 -655H510Q525 -655 521 -641L294 -14Q289 0 280 0ZM473 0Q457 0 460 -14L560 -641Q563 -655 574 -655H691Q706 -655 703 -641L603 -14Q601 0 589 0Z" fill="url(#vi)" stroke="#FFF1E4" stroke-width="22"/><path d="M833 6Q750 6 712 -42Q674 -91 687 -182L711 -336Q725 -422 770 -462Q815 -503 894 -503Q978 -503 1016 -452Q1054 -400 1035 -315Q1032 -301 1021 -301H921Q906 -301 909 -315Q916 -349 910 -364Q905 -380 886 -380Q871 -380 863 -369Q855 -358 850 -328L825 -168Q821 -140 826 -128Q832 -117 848 -117Q867 -117 876 -132Q884 -147 888 -184Q890 -198 902 -198H1001Q1016 -198 1014 -184Q1006 -87 962 -40Q918 6 833 6ZM1206 6Q1120 6 1084 -42Q1047 -89 1061 -182L1084 -330Q1098 -420 1144 -462Q1190 -503 1273 -503Q1345 -503 1385 -472Q1425 -440 1425 -381Q1425 -308 1384 -262Q1344 -217 1263 -207L1201 -200L1194 -153Q1190 -128 1196 -116Q1202 -103 1219 -103Q1236 -103 1244 -112Q1253 -122 1255 -146Q1257 -160 1269 -160H1375Q1389 -160 1387 -146Q1380 -67 1336 -30Q1293 6 1206 6ZM1216 -292 1235 -294Q1262 -297 1276 -316Q1290 -336 1290 -362Q1290 -395 1262 -395Q1246 -395 1238 -384Q1229 -373 1225 -347ZM1434 0Q1419 0 1421 -14L1477 -368Q1482 -401 1487 -430Q1492 -460 1493 -484Q1494 -497 1507 -497H1601Q1614 -497 1614 -484Q1614 -475 1614 -464Q1613 -452 1611 -439Q1641 -471 1672 -487Q1704 -503 1737 -503Q1768 -503 1786 -490Q1804 -476 1809 -446Q1837 -475 1868 -489Q1898 -503 1928 -503Q1975 -503 1992 -470Q2010 -437 1998 -361L1942 -14Q1940 0 1928 0H1815Q1800 0 1802 -14L1855 -344Q1859 -365 1855 -372Q1851 -380 1840 -380Q1833 -380 1825 -376Q1817 -373 1807 -364L1752 -14Q1750 0 1738 0H1624Q1610 0 1612 -14L1664 -344Q1668 -365 1664 -372Q1661 -380 1649 -380Q1643 -380 1634 -376Q1626 -373 1616 -363L1561 -14Q1559 0 1547 0ZM2085 6Q2037 6 2019 -28Q2001 -62 2013 -137L2048 -355Q2061 -434 2100 -468Q2139 -503 2215 -503Q2269 -503 2315 -495Q2361 -487 2401 -484L2345 -130Q2339 -97 2335 -67Q2331 -37 2329 -14Q2328 0 2315 0H2221Q2207 0 2207 -14Q2207 -23 2208 -35Q2209 -47 2211 -59Q2182 -28 2150 -11Q2118 6 2085 6ZM2172 -117Q2179 -117 2188 -122Q2196 -127 2206 -134L2245 -383Q2237 -386 2232 -386Q2226 -387 2219 -387Q2205 -387 2198 -379Q2190 -371 2187 -348L2155 -154Q2152 -134 2156 -126Q2159 -117 2172 -117ZM2562 6Q2486 6 2458 -35Q2430 -76 2445 -173L2477 -374H2436Q2421 -374 2424 -388L2440 -484Q2443 -497 2454 -497H2500L2533 -614Q2538 -627 2547 -627H2643Q2658 -627 2655 -614L2636 -497H2716Q2731 -497 2728 -484L2713 -388Q2711 -374 2699 -374H2617L2587 -183Q2580 -144 2588 -130Q2597 -117 2617 -117Q2629 -117 2639 -120Q2649 -122 2658 -126Q2664 -128 2668 -125Q2672 -122 2671 -115L2656 -21Q2654 -10 2643 -6Q2626 -1 2606 2Q2587 6 2562 6ZM2708 0Q2693 0 2695 -14L2770 -484Q2772 -497 2784 -497H2897Q2903 -497 2908 -494Q2912 -491 2910 -484L2835 -14Q2833 0 2821 0ZM2855 -554Q2818 -554 2798 -572Q2778 -591 2782 -625L2784 -644Q2788 -679 2810 -696Q2833 -714 2870 -714Q2907 -714 2927 -696Q2947 -678 2943 -644L2941 -625Q2938 -591 2915 -572Q2892 -554 2855 -554ZM3059 6Q2976 6 2938 -42Q2900 -91 2913 -182L2937 -336Q2951 -422 2996 -462Q3041 -503 3120 -503Q3204 -503 3242 -452Q3280 -400 3261 -315Q3258 -301 3247 -301H3147Q3132 -301 3135 -315Q3142 -349 3136 -364Q3131 -380 3112 -380Q3097 -380 3089 -369Q3081 -358 3076 -328L3051 -168Q3047 -140 3052 -128Q3058 -117 3074 -117Q3093 -117 3102 -132Q3110 -147 3114 -184Q3116 -198 3128 -198H3227Q3242 -198 3240 -184Q3232 -87 3188 -40Q3144 6 3059 6Z" fill="#FFF1E4"/></svg></h1>
@@ -30,56 +37,76 @@
 </header>
 
 <main>
-<section class="capturas" aria-label="Pantallas de la app" tabindex="0">
-  <img src="img/hoy.webp" width="402" height="874" loading="lazy" alt="Hoy: nivel, misiones del día y paisaje según la hora">
-  <img src="img/metas.webp" width="402" height="874" loading="lazy" alt="Metas: Tu 2027 con una meta dividida en pasos">
-  <img src="img/perfil.webp" width="402" height="874" loading="lazy" alt="Perfil: doce stats con su valor">
-  <img src="img/diario.webp" width="402" height="874" loading="lazy" alt="Diario: preguntas para desahogarse y escribir">
-  <img src="img/partida.webp" width="402" height="874" loading="lazy" alt="Partida: perilla para elegir cuánto tiempo jugar">
+<section class="capturas" aria-label="Pantallas de la app" aria-roledescription="carrusel">
+  <div class="pista" tabindex="0" aria-label="Pantallas. Usa las flechas para cambiar.">
+    <figure data-titulo="Hoy" data-texto="Tus misiones del día y un paisaje que cambia con la hora."><img src="img/hoy.webp" width="603" height="1311" loading="lazy" draggable="false" alt="Hoy: nivel, racha, misiones del día y ciudad de noche"></figure>
+    <figure data-titulo="Metas" data-texto="Lo grande, partido en pasos y con fecha."><img src="img/metas.webp" width="603" height="1311" loading="lazy" draggable="false" alt="Metas: tres metas de 2027 con su avance"></figure>
+    <figure data-titulo="Perfil" data-texto="Doce áreas de tu vida en un solo vistazo."><img src="img/perfil.webp" width="603" height="1311" loading="lazy" draggable="false" alt="Perfil: stats con su valor"></figure>
+    <figure data-titulo="Diario" data-texto="Preguntas cortas para soltar lo que traes."><img src="img/diario.webp" width="603" height="1311" loading="lazy" draggable="false" alt="Diario: preguntas para desahogarse y escribir"></figure>
+    <figure data-titulo="Partida" data-texto="Decide cuánto vas a jugar antes de empezar."><img src="img/partida.webp" width="603" height="1311" loading="lazy" draggable="false" alt="Partida: perilla para elegir cuánto tiempo jugar"></figure>
+  </div>
+  <div class="mandos">
+    <button type="button" class="flecha" data-mover="-1" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="leyenda" aria-live="polite"><strong>Perfil</strong><span>Doce áreas de tu vida en un solo vistazo.</span></p>
+    <button type="button" class="flecha" data-mover="1" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="mosaico" aria-hidden="true">
+  <div class="mosaico-fijo">
+    <div class="pieza p1"><img src="arte/atardecer.webp" loading="lazy" alt=""><img class="cruza heli" src="arte/helicoptero.webp" loading="lazy" alt=""></div>
+    <div class="pieza p2"><img src="arte/amanecer.webp" loading="lazy" alt=""><img class="cruza yate" src="arte/yate.webp" loading="lazy" alt=""></div>
+    <div class="pieza p3"><img src="arte/mujer.webp" loading="lazy" alt=""></div>
+    <div class="pieza p4"><img src="arte/auto.webp" loading="lazy" alt=""></div>
+    <div class="pieza p5"><img src="arte/hombre.webp" loading="lazy" alt=""></div>
+    <div class="pieza p6"><img src="arte/noche.webp" loading="lazy" alt=""><img class="cruza croco" src="arte/cocodrilo.webp" loading="lazy" alt=""></div>
+  </div>
 </section>
 
 <section class="stat">
-  <div>
+  <div class="stat-texto">
+    <div class="trozos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <h2>Un stat baja si lo dejas</h2>
     <p>Cada misión suma a su área, y ese esfuerzo pierde la mitad de su peso cada 10 días. Así el número habla de cómo vas ahora, no de lo que hiciste hace meses.</p>
     <p>Toca los días en que entrenaste y mira cómo cambia tu Fuerza. Es la misma cuenta que hace la app.</p>
-    <p><a href="https://github.com/guilledata/vicematic/blob/main/src/domain/progreso.ts">Ver la fórmula en progreso.ts</a></p>
+    <p><a class="boton" href="https://github.com/guilledata/vicematic/blob/main/src/domain/progreso.ts"><span>Ver la fórmula en progreso.ts</span></a></p>
   </div>
   <div class="prueba">
     <p class="valor"><strong id="valor">10</strong> <span>de Fuerza hoy</span></p>
     <svg id="curva" viewBox="0 0 560 220" role="img" aria-label="Valor de Fuerza en los últimos 28 días"></svg>
     <div id="dias" class="dias" role="group" aria-label="Días con entrenamiento"></div>
     <p class="ejes"><span>Hace 4 semanas</span><span>Hoy</span></p>
-    <p class="rutinas"><button type="button" data-rutina="constante">Tres veces por semana</button><button type="button" data-rutina="abandono">Empezar fuerte y dejarlo</button><button type="button" data-rutina="nada">Borrar</button></p>
+    <p class="rutinas"><button type="button" class="boton suave" data-rutina="constante"><span>Tres veces por semana</span></button><button type="button" class="boton suave" data-rutina="abandono"><span>Empezar fuerte y dejarlo</span></button><button type="button" class="boton suave" data-rutina="nada"><span>Borrar</span></button></p>
   </div>
 </section>
 
 <section>
   <h2>Qué pasa al marcar una misión</h2>
   <ol class="ruta">
-    <li><h3>Se guarda un evento</h3><p>Lleva la fecha, el área y la experiencia que ganaste.</p></li>
-    <li><h3>Todo se calcula de ahí</h3><p>Nivel, stats y logros salen de esa lista. Si desmarcas la misión, el evento se quita y el nivel y los stats se corrigen solos.</p></li>
-    <li><h3>Se resume lo viejo</h3><p>Después de 120 días, los eventos se convierten en un total. Los datos no crecen sin fin y tu experiencia se conserva.</p></li>
+    <li><div class="vineta"><img class="escena" src="arte/fuerza.webp" loading="lazy" alt=""><img class="recorte" src="img/recorte-mision.webp" loading="lazy" alt="Misión Lee 10 páginas marcada como hecha"></div><h3>Se guarda un evento</h3><p>Lleva la fecha, el área y la experiencia que ganaste.</p></li>
+    <li><div class="vineta"><img class="escena" src="arte/equipo.webp" loading="lazy" alt=""><img class="recorte" src="img/recorte-stats.webp" loading="lazy" alt="Barras de Fuerza y Agua"></div><h3>Todo se calcula de ahí</h3><p>Nivel, stats y logros salen de esa lista. Si desmarcas la misión, el evento se quita y el nivel y los stats se corrigen solos.</p></li>
+    <li><div class="vineta"><img class="escena" src="arte/logros.webp" loading="lazy" alt=""><img class="recorte" src="img/recorte-nivel.webp" loading="lazy" alt="Nivel 8 con 23 días seguidos"></div><h3>Se resume lo viejo</h3><p>Después de 120 días, los eventos se convierten en un total. Los datos no crecen sin fin y tu experiencia se conserva.</p></li>
   </ol>
 </section>
 
 <section class="dos">
-  <div>
+  <div class="tarjeta"><img class="escena" src="arte/metas.webp" loading="lazy" alt="">
     <h2>Cómo elige tus misiones</h2>
     <p>Hay unas 350 misiones. Con tus cinco respuestas, la app arma el primer paquete: recorre tus áreas por turnos hasta llenar los minutos que dijiste tener al día.</p>
     <p>Cuando pides otra, le da más peso a tus áreas más bajas y a las que elegiste. También evita repetir las que ya viste.</p>
     <p>No usa inteligencia artificial para decidir. Son reglas que puedes leer.</p>
-    <p><a href="https://github.com/guilledata/vicematic/blob/main/src/domain/generador.ts">Ver el generador</a></p>
+    <p><a class="boton" href="https://github.com/guilledata/vicematic/blob/main/src/domain/generador.ts"><span>Ver el generador</span></a></p>
   </div>
-  <div>
+  <div class="tarjeta"><img class="escena" src="arte/diario.webp" loading="lazy" alt="">
     <h2>Dónde quedan tus datos</h2>
     <p>En tu teléfono o navegador. No hay servidor, cuentas, anuncios ni analítica, porque la app incluye un diario personal.</p>
     <p>Para no perder el avance, puedes guardarlo en un archivo y recuperarlo en otro teléfono. El archivo se revisa pieza por pieza antes de usarlo.</p>
-    <p><a href="https://github.com/guilledata/vicematic/blob/main/src/domain/respaldo.ts">Ver el respaldo</a></p>
+    <p><a class="boton" href="https://github.com/guilledata/vicematic/blob/main/src/domain/respaldo.ts"><span>Ver el respaldo</span></a></p>
   </div>
 </section>
 
-<section>
+<section class="hecha">
+  <div class="niebla" aria-hidden="true"><img src="arte/noche.webp" loading="lazy" alt=""></div>
   <h2>Con qué está hecha</h2>
   <dl class="piezas">
     <div><dt>Expo y React Native</dt><dd>Un solo código para iPhone, Android y web.</dd></div>
@@ -92,8 +119,21 @@
 </section>
 </main>
 
+<section class="paseo">
+  <div class="paseo-fijo">
+    <div class="capa base" aria-hidden="true"><img src="arte/noche.webp" loading="lazy" alt=""></div>
+    <div class="capa frente" aria-hidden="true"><img src="arte/noche-frente.webp" loading="lazy" alt=""></div>
+    <img class="vehiculo heli" src="arte/helicoptero.webp" loading="lazy" alt="" aria-hidden="true">
+    <img class="vehiculo deportivo" src="arte/deportivo.webp" loading="lazy" alt="" aria-hidden="true">
+    <img class="vehiculo convertible" src="arte/convertible.webp" loading="lazy" alt="" aria-hidden="true">
+    <div class="cierre">
+      <h2>Tu próxima misión está allá afuera</h2>
+      <p class="acciones"><a class="boton" href="app/"><span>Abrir la app</span></a><a class="boton suave" href="https://github.com/guilledata/vicematic"><span>Ver el código</span></a></p>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <p class="acciones"><a class="boton" href="app/"><span>Abrir la app</span></a><a class="boton suave" href="https://github.com/guilledata/vicematic"><span>Ver el código</span></a></p>
   <p>VIcematic es un proyecto original de Winkloud. Ilustraciones creadas con ayuda de inteligencia artificial.</p>
   <p><a href="privacidad/">Privacidad</a> <a href="mailto:guillermo@winkloud.com">guillermo@winkloud.com</a></p>
 </footer>
