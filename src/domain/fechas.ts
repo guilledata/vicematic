@@ -46,6 +46,28 @@ export function fechaConAnio(clave: string): string {
   return `${fechaLarga(clave)} de ${deClave(clave).getFullYear()}`;
 }
 
+/** Los meses se escriben AAAA-MM. */
+export function sumarMeses(mes: string, n: number): string {
+  const [a, m] = mes.split('-').map(Number);
+  return claveDia(new Date(a, m - 1 + n, 1, 12)).slice(0, 7);
+}
+
+export function nombreMes(mes: string): string {
+  const [a, m] = mes.split('-').map(Number);
+  return `${MESES[m - 1][0].toUpperCase()}${MESES[m - 1].slice(1)} de ${a}`;
+}
+
+/** Semanas del mes, de lunes a domingo. Los huecos de otros meses van vacíos. */
+export function mesCalendario(mes: string): (string | null)[][] {
+  const [a, m] = mes.split('-').map(Number);
+  const antes = (new Date(a, m - 1, 1, 12).getDay() + 6) % 7;
+  const dias = new Date(a, m, 0, 12).getDate();
+  return Array.from({ length: Math.ceil((antes + dias) / 7) }, (_, i) => Array.from({ length: 7 }, (_, j) => {
+    const d = i * 7 + j - antes + 1;
+    return d > 0 && d <= dias ? `${mes}-${dos(d)}` : null;
+  }));
+}
+
 export type Momento = 'manana' | 'tarde' | 'noche';
 
 export function momentoDelDia(h: number): Momento {

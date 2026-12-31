@@ -2,10 +2,11 @@ import { mdiClose, mdiPlus } from '../../art/iconos';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { PlazoMeta } from '../../components/PlazoMeta';
 import { Boton, Campo, Ficha, Fila, IconoBoton, Pantalla, T } from '../../components/ui';
 import { AREAS } from '../../data/areas';
 import { PLANTILLAS_META } from '../../data/metas';
-import { anioDeMetas, claveDia, sumarDias } from '../../domain/fechas';
+import { anioDeMetas, claveDia } from '../../domain/fechas';
 import type { AreaId, Paso } from '../../domain/types';
 import type { Rutas } from '../../navigation/tipos';
 import { nuevoId, usarApp } from '../../store/usarApp';
@@ -17,10 +18,6 @@ export function EditorMeta() {
   const { metas, guardarMeta, borrarMeta } = usarApp.getState();
   const orig = metas.find(m => m.id === id);
   const hoy = claveDia(); const anio = anioDeMetas();
-  const plazos: [string, string][] = [
-    [sumarDias(hoy, 30), 'En 1 mes'], [sumarDias(hoy, 90), 'En 3 meses'], [sumarDias(hoy, 180), 'En 6 meses'],
-    [`${anio}-12-31`, `Fin de ${anio}`],
-  ];
   const [titulo, setTitulo] = useState(orig?.titulo ?? '');
   const [porque, setPorque] = useState(orig?.porque ?? '');
   const [area, setArea] = useState<AreaId>(orig?.area ?? 'fuerza');
@@ -64,11 +61,7 @@ export function EditorMeta() {
         </View>
       ))}
       {pasos.length < 12 && <Boton tipo="suave" icono={mdiPlus} texto="Agregar paso" onPress={() => setPasos([...pasos, { id: nuevoId(), titulo: '', hecho: false }])} />}
-      <T v="fuerte">Para cuándo</T>
-      <Fila>
-        {orig && !plazos.some(([f]) => f === orig.limite) && <Ficha unica texto="La fecha actual" activa={limite === orig.limite} onPress={() => setLimite(orig.limite)} />}
-        {plazos.map(([f, t]) => <Ficha unica key={t} texto={t} activa={limite === f} onPress={() => setLimite(f)} />)}
-      </Fila>
+      <PlazoMeta valor={limite} onCambio={setLimite} />
       <T v="fuerte">Qué parte de tu vida sube</T>
       <Fila>{AREAS.map(a => <Ficha unica key={a.id} texto={a.nombre} icono={a.icono} activa={area === a.id} onPress={() => setArea(a.id)} />)}</Fila>
       {orig && <Boton tipo="peligro" texto="Borrar meta" onPress={() => { borrarMeta(orig.id); nav.navigate('Tabs'); }} />}

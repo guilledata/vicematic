@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Nombre } from '../../art/Marca';
 import { Paisaje } from '../../art/Paisaje';
+import { PlazoMeta } from '../../components/PlazoMeta';
 import { Boton, Campo, Ficha, Fila, T } from '../../components/ui';
 import { usarMenosMovimiento } from '../../components/usarMenosMovimiento';
 import { usarRecuperar } from '../../components/usarRecuperar';
@@ -39,6 +40,7 @@ export function Inicio() {
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [minutos, setMinutos] = useState(25);
   const [meta, setMeta] = useState('');
+  const [limite, setLimite] = useState(`${anioDeMetas()}-12-31`);
   const alternar = <X,>(l: X[], x: X) => (l.includes(x) ? l.filter(y => y !== x) : [...l, x]);
   const listo = paso === 1 ? !!nombre.trim() : paso === 2 ? enfoque.length > 0 : true;
 
@@ -46,7 +48,7 @@ export function Inicio() {
     const t = meta.trim();
     const p = PLANTILLAS_META.find(x => x.titulo === t);
     const nueva: Meta | null = t ? {
-      id: nuevoId(), titulo: t, porque: '', area: p?.area ?? enfoque[0], limite: `${anioDeMetas()}-12-31`, creada: claveDia(), cumplida: null,
+      id: nuevoId(), titulo: t, porque: '', area: p?.area ?? enfoque[0], limite, creada: claveDia(), cumplida: null,
       pasos: (p?.pasos ?? ['Dar el primer paso', 'Llegar a la mitad', 'Lograrlo']).map(q => ({ id: nuevoId(), titulo: q, hecho: false })),
     } : null;
     viajar(() => empezar({ nombre: nombre.trim(), enfoque, personas, minutos, granMeta: t }, nueva));
@@ -98,6 +100,7 @@ export function Inicio() {
             <T v="portada">¿Cuál es tu gran meta para {anioDeMetas()}?</T>
             <Campo etiqueta="Escríbela o elige una" value={meta} onChangeText={setMeta} maxLength={80} />
             <Fila>{PLANTILLAS_META.map(p => <Ficha unica key={p.titulo} texto={p.titulo} activa={meta === p.titulo} onPress={() => setMeta(meta === p.titulo ? '' : p.titulo)} />)}</Fila>
+            {!!meta.trim() && <PlazoMeta valor={limite} onCambio={setLimite} />}
           </>)}
         </Animated.View>
       </ScrollView>
