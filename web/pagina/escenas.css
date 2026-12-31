@@ -33,7 +33,7 @@
 
 /* Trozos detrás del texto del stat */
 .stat-texto { position: relative; isolation: isolate; padding: clamp(28px, 5vw, 64px) 0; }
-.trozos { position: absolute; z-index: -1; inset: 0 -12% 0 calc(var(--lado) * -1); opacity: .44; -webkit-mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); mask-composite: intersect; }
+.trozos { position: absolute; z-index: -1; inset: 0 -12% 0 calc(var(--lado) * -1); opacity: .27; -webkit-mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 62%, #0000), linear-gradient(#0000, #000 14% 86%, #0000); mask-composite: intersect; }
 .trozos i { position: absolute; inset: 0; background: 50% 60% / cover; transition: clip-path .7s cubic-bezier(.65, 0, .2, 1); }
 .trozos i:nth-child(1) { --a: polygon(0 0, 46% 0, 38% 47%, 0 39%); --c: polygon(0 0, 0 0, 0 39%, 0 39%); }
 .trozos i:nth-child(2) { --a: polygon(47% 0, 100% 0, 100% 36%, 39% 47%); --c: polygon(47% 0, 100% 0, 100% 0, 47% 0); }
@@ -85,23 +85,51 @@
 .hecha .piezas div { border-color: #ffffff2e; }
 .hecha .piezas dd { color: #e6dcf0; }
 
-/* Cierre: paseo de noche por la costa */
+/* Cierre: el puente al atardecer. La carretera está de perfil, igual que los autos.
+   --h es el alto del puente; los autos se apoyan en sus carriles con esa misma medida. */
 .paseo { padding: 0; height: 100svh; margin-top: clamp(20px, 6vw, 80px); }
 .animado .paseo { height: 220svh; }
-.paseo-fijo { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 18%); mask: linear-gradient(#0000, #000 18%); }
-.capa { position: absolute; inset: 0; }
-.capa img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
-.animado .capa img { transform: scale(calc(1 + var(--z) * var(--p, 0))); transform-origin: 50% 55%; will-change: transform; }
-.base { --z: .06; }
-.frente { --z: .2; }
-.vehiculo { position: absolute; z-index: 2; left: 50%; max-width: none; translate: -50% 0; }
-.vehiculo.heli { top: 47%; left: 76%; width: min(330px, 40vw); }
-@media (min-width: 760px) { .vehiculo.heli { top: 17%; left: 82%; } }
-.vehiculo.deportivo { left: 78%; bottom: 13%; width: min(430px, 50vw); }
-.vehiculo.convertible { bottom: 3%; width: min(760px, 92vw); filter: drop-shadow(0 18px 16px #000a); }
+.paseo-fijo { --h: max(35svh, 150px); --vuelta: calc(var(--h) * 2.2425); position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 9%); mask: linear-gradient(#0000, #000 9%); }
+.costa { position: absolute; inset: 0 -4% calc(var(--h) * .85); }
+.costa img { width: 100%; height: 100%; object-fit: cover; object-position: 73% 100%; }
+.animado .costa img { transform: translateX(calc((var(--p, .5) - .5) * 5%)); will-change: transform; }
+.puente { position: absolute; bottom: 0; right: 0; left: calc(var(--vuelta) * -1); height: var(--h); background: url(arte/puente.webp) 0 100% / var(--vuelta) 100% repeat-x; }
+.vehiculo { position: absolute; left: 50%; max-width: none; translate: -50% 0; }
+.vehiculo > img { display: block; width: 100%; height: auto; }
+.vehiculo.heli { top: 42%; left: 74%; width: min(330px, 40vw); }
+.vehiculo.deportivo { left: 82%; bottom: calc(var(--h) * .53); width: min(440px, 54vw, 52svh); }
+.vehiculo.convertible { bottom: calc(var(--h) * .13); width: min(760px, 92vw, 88svh); }
+.deportivo::before, .convertible::before { content: ""; position: absolute; inset: auto 1% -4%; height: 15%; background: radial-gradient(closest-side, #1d1030cc, #1d103000); }
+.vehiculo > img { position: relative; }
+.vehiculo i { position: absolute; aspect-ratio: 1; }
+.vehiculo i::before { content: ""; position: absolute; inset: 0; background: 0 0 / 100% 100%; }
+.convertible i { left: 11.08%; top: 65.4%; width: 8.15%; }
+.convertible i:last-child { left: 69.7%; clip-path: inset(38% 0 0); }
+.convertible i::before { background-image: url(arte/rin-convertible.webp); }
+.deportivo i { left: 13.4%; top: 48.5%; width: 12.94%; }
+.deportivo i:last-child { left: 72.6%; }
+.deportivo i::before { background-image: url(arte/rin-deportivo.webp); }
+.animado .puente { animation: correr 2.4s linear infinite paused; will-change: transform; }
+.animado .vehiculo i::before { animation: rodar .8s linear infinite paused; }
+.animado .convertible > img { animation: vibrar .5s ease-in-out infinite alternate paused; }
+.animado .visto .puente, .animado .visto .vehiculo i::before, .animado .visto .convertible > img { animation-play-state: running; }
+@keyframes correr { to { transform: translateX(var(--vuelta)); } }
+@keyframes rodar { to { transform: rotate(-360deg); } }
+@keyframes vibrar { to { transform: translateY(-.35%); } }
 .animado .vehiculo.heli { transform: translate(calc((1 - var(--p, 1)) * 60vw), calc((var(--p, 1) - 1) * -8vh)) rotate(-4deg); }
-.animado .vehiculo.deportivo { transform: translateX(calc((.68 - var(--p, .68)) * 300vw)); }
+.animado .vehiculo.deportivo { transform: translateX(calc((.68 - var(--p, .68)) * 330vw)); }
 .animado .vehiculo.convertible { transform: translateX(calc((1 - min(1, var(--p, 1) * 1.45)) * 105vw)); }
-.cierre { position: absolute; z-index: 3; inset: 14% var(--lado) auto; display: grid; justify-items: center; gap: 26px; text-align: center; }
-.cierre h2 { max-width: 13ch; font-size: clamp(46px, 7vw, 92px); text-shadow: 0 4px 40px #07080f; }
+.cierre { position: absolute; z-index: 3; inset: 13% var(--lado) auto; display: grid; justify-items: center; gap: 24px; text-align: center; }
+.cierre h2 { max-width: 13ch; font-size: clamp(46px, 6.4vw, 88px); color: var(--negro); }
 .cierre .acciones { justify-content: center; }
+.cierre .boton.suave { background: var(--negro); }
+@media (min-width: 760px) {
+  .cierre h2 { max-width: 19ch; }
+  .vehiculo.heli { top: 27%; left: 87%; }
+}
+@media (max-height: 520px) {
+  .paseo-fijo { min-height: 0; }
+  .cierre { gap: 14px; }
+  .cierre h2 { font-size: 40px; max-width: none; }
+  .vehiculo.heli { width: 150px; }
+}

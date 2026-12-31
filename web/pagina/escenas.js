@@ -19,7 +19,10 @@ if (document.documentElement.classList.contains('animado')) {
   };
   const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } };
   const vista = new IntersectionObserver(l => {
-    l.forEach(x => { escenas.find(s => s.e === x.target).visto = x.isIntersecting; });
+    l.forEach(x => {
+      escenas.find(s => s.e === x.target).visto = x.isIntersecting;
+      x.target.classList.toggle('visto', x.isIntersecting);
+    });
     pedir();
   }, { rootMargin: '10% 0px' });
   escenas.forEach(s => vista.observe(s.e));
