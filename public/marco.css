@@ -1,0 +1,13 @@
+/* Vista web de la app: pantalla completa en el celular, marco de teléfono en la computadora. */
+html, body { height: 100%; margin: 0; background: #07080f; color-scheme: dark; }
+body { overflow: hidden; }
+#root { display: flex; flex: 1; height: 100%; }
+input, textarea { outline: none; }
+[role="button"]:focus-visible, [role="tab"]:focus-visible, [role="checkbox"]:focus-visible, [role="radio"]:focus-visible { outline: 3px solid #ffa9d2; outline-offset: 3px; }
+@media (min-width: 620px) {
+  body { display: grid; place-items: center; background: radial-gradient(60vmax 60vmax at 15% 10%, #3a1d8a88, transparent), radial-gradient(60vmax 60vmax at 90% 95%, #c42a7a77, transparent), #07080f; }
+  #root { position: relative; width: 402px; height: min(874px, 96vh); flex: none; border-radius: 44px; overflow: hidden; border: 10px solid #07080f; outline: 2px solid #ff3d9a99; box-shadow: 0 0 60px #ff3d9a55; box-sizing: content-box; max-height: calc(100vh - 28px); transform: translateZ(0); }
+}
+
+/* Deslizar entre pestañas no debe activar el "atrás" del navegador. */
+html, body { overscroll-behavior-x: none; }
