@@ -1,3 +1,6 @@
 /* Mientras baja la app se ve el ícono en lugar de una pantalla negra. */
 #root:empty { display: grid; place-items: center; background: linear-gradient(160deg, #1b2a86, #4a2272 50%, #8a2560); }
 #root:empty::before { content: ""; width: 112px; height: 112px; border-radius: 26px; background: url(iconos/192.png) center / cover; }
+
+/* Agregada a inicio en iPhone, 100% no cuenta la barra de estado y deja un hueco abajo. registro.js pone --alto. */
+.instalada, .instalada body, .instalada #root { height: var(--alto); }
