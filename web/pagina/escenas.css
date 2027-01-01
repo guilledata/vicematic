@@ -125,7 +125,8 @@
 .cierre { position: absolute; z-index: 3; inset: 13% var(--lado) auto; display: grid; justify-items: center; gap: 24px; text-align: center; }
 .cierre h2 { max-width: 13ch; font-size: clamp(46px, 6.4vw, 88px); color: var(--negro); }
 .cierre .acciones { justify-content: center; }
-.cierre .boton.suave { background: var(--negro); }
+.cierre .boton { background: var(--negro); box-shadow: none; }
+.cierre .boton:hover { background: #3a1f45; }
 @media (min-width: 760px) {
   .cierre h2 { max-width: 19ch; }
   .vehiculo.heli { top: 27%; left: 87%; }
