@@ -28,6 +28,12 @@ for (const [f, a] of [
   ['sofia-sans-extra-condensed/900Black_Italic/SofiaSansExtraCondensed_900Black_Italic.ttf', 'titular.ttf'],
 ]) cpSync(join('node_modules/@expo-google-fonts', f), join(salida, 'letras', a));
 
+// Cada archivo lleva su huella en la dirección: si cambia, el navegador baja el nuevo y no el que tenía guardado.
+const conHuella = (texto, base = salida) => texto.replace(/(["(\s,])((?:arte|img|letras)\/[\w-]+\.\w+|[\w-]+\.(?:css|js))(?=[")\s])/g, (todo, antes, ruta) => {
+  try { return `${antes}${ruta}?v=${createHash('sha256').update(readFileSync(join(base, ruta))).digest('hex').slice(0, 8)}`; } catch { return todo; }
+});
+for (const f of ['estilo.css', 'escenas.css', 'index.html']) writeFileSync(join(salida, f), conHuella(readFileSync(join(salida, f), 'utf8')));
+
 const cabeza = `<meta name="description" content="Tu vida es el mundo abierto. Metas y hábitos con misiones, stats y logros.">
 <meta name="theme-color" content="#07080F">
 <link rel="manifest" href="manifest.webmanifest">
