@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { mdiChevronLeft, mdiChevronRight } from '../art/iconos';
+import { mdiCalendarMonth, mdiChevronLeft, mdiChevronRight } from '../art/iconos';
 import { anioDeMetas, claveDia, fechaConAnio, mesCalendario, nombreDia, nombreMes, sumarDias, sumarMeses } from '../domain/fechas';
 import { toqueSuave } from '../services/toque';
 import { s } from './PlazoMeta.styles';
@@ -21,7 +21,7 @@ export function PlazoMeta({ valor, onCambio }: { valor: string; onCambio: (dia: 
       <T v="fuerte">Para cuándo</T>
       <Fila>
         {plazos.map(([f, t]) => <Ficha unica key={t} texto={t} activa={!abierto && valor === f} onPress={() => { setAbierto(false); onCambio(f); }} />)}
-        <Ficha unica texto="Elegir fecha" activa={abierto} onPress={() => setAbierto(true)} />
+        <Ficha unica icono={mdiCalendarMonth} texto="Elegir fecha" activa={abierto} onPress={() => setAbierto(true)} />
       </Fila>
       {abierto && <Calendario valor={valor} hoy={hoy} onCambio={onCambio} />}
       <T v="nota" accessibilityLiveRegion="polite">Hasta el {nombreDia(valor)} {fechaConAnio(valor)}</T>

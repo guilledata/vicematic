@@ -12,7 +12,17 @@ const tmp = mkdtempSync(join(tmpdir(), 'vicematic-'));
 rmSync(salida, { recursive: true, force: true });
 mkdirSync(salida, { recursive: true });
 
-execFileSync('npx', ['expo', 'export', '--platform', 'web', '--output-dir', tmp], { stdio: 'inherit' });
+// La versión que se ve en Ajustes: los dos primeros números salen de app.json y el último es el número de cambio en git, que sube solo.
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
+function calcularVersion() {
+  if (git('rev-parse', '--is-shallow-repository') === 'true') throw new Error('Falta la historia de git para calcular la versión (fetch-depth: 0)');
+  const [mayor, menor] = JSON.parse(readFileSync('app.json', 'utf8')).expo.version.split('.');
+  return `${mayor}.${menor}.${git('rev-list', '--count', 'HEAD')}`;
+}
+const version = process.env.EXPO_PUBLIC_VERSION || calcularVersion();
+
+execFileSync('npx', ['expo', 'export', '--platform', 'web', '--clear', '--output-dir', tmp],
+  { stdio: 'inherit', env: { ...process.env, EXPO_PUBLIC_VERSION: version } });
 execFileSync('node', ['scripts/vista-previa.mjs', tmp, app], { stdio: 'inherit' });
 rmSync(tmp, { recursive: true, force: true });
 
@@ -59,4 +69,4 @@ const sw = readFileSync('web/app/sw.js', 'utf8');
 writeFileSync(join(app, 'sw.js'), sw.replace('__VERSION__', huella.digest('hex').slice(0, 12))
   .replace('__ARCHIVOS__', JSON.stringify(['./', ...archivos.filter(f => f !== 'index.html')])));
 writeFileSync(join(salida, '.nojekyll'), '');
-console.log(`Listo: ${salida}/ (${archivos.length} archivos en la app)`);
+console.log(`Listo: versión ${version} en ${salida}/ (${archivos.length} archivos en la app)`);

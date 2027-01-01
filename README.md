@@ -68,3 +68,7 @@ Cada cambio en `main` pasa por las pruebas y se publica solo en GitHub Pages.
 Ilustraciones creadas con ayuda de inteligencia artificial. Íconos de Material Design Icons (Apache 2.0). Letras Sofia Sans y Ms Madi (SIL OFL).
 
 © 2026 Winkloud. El código está a la vista para que lo explores. No incluye permiso para copiar, redistribuir o publicar la app, la marca o las ilustraciones.
+
+## Versión
+
+Ajustes muestra la versión, que sube sola con cada publicación: los dos primeros números salen de `app.json` y el último es el número de cambios en git. La calcula `scripts/web.mjs`. Para un cambio grande, sube a mano el primero o el segundo en `app.json`.

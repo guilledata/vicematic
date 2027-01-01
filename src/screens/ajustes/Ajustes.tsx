@@ -4,6 +4,7 @@ import { Linking, Share, View } from 'react-native';
 import { Boton, Campo, Ficha, Fila, Interruptor, Pantalla, Separador, T } from '../../components/ui';
 import { AREAS } from '../../data/areas';
 import { CONTACTO } from '../../data/legal';
+import { VERSION } from '../../data/version';
 import { fechaConAnio } from '../../domain/fechas';
 import { hayRecordatorios, pedirPermiso, programar } from '../../services/recordatorios';
 import { usarApp, type Ajustes as TAjustes } from '../../store/usarApp';
@@ -85,7 +86,7 @@ export function Ajustes() {
           <Boton tipo="suave" texto="Conservar mis datos" onPress={() => setSeguro(false)} />
         </View>
       ) : <Boton tipo="peligro" texto="Borrar todos mis datos" onPress={() => setSeguro(true)} />}
-      <T v="nota" style={{ color: color.suave }}>Versión 1.0.0. Contacto: {CONTACTO}</T>
+      <T v="nota" style={{ color: color.suave }}>Versión {VERSION}. Contacto: {CONTACTO}</T>
     </Pantalla>
   );
 }

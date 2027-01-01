@@ -52,6 +52,7 @@ export function EditorMeta() {
         </>
       )}
       <Campo etiqueta="Tu meta" value={titulo} onChangeText={setTitulo} maxLength={80} placeholder="Por ejemplo: correr 10 km" />
+      <PlazoMeta valor={limite} onCambio={setLimite} />
       <Campo etiqueta="Por qué te importa (opcional)" value={porque} onChangeText={setPorque} maxLength={240} multiline style={{ minHeight: 80 }} />
       <T v="fuerte">Pasos</T>
       {pasos.map((p, i) => (
@@ -61,7 +62,6 @@ export function EditorMeta() {
         </View>
       ))}
       {pasos.length < 12 && <Boton tipo="suave" icono={mdiPlus} texto="Agregar paso" onPress={() => setPasos([...pasos, { id: nuevoId(), titulo: '', hecho: false }])} />}
-      <PlazoMeta valor={limite} onCambio={setLimite} />
       <T v="fuerte">Qué parte de tu vida sube</T>
       <Fila>{AREAS.map(a => <Ficha unica key={a.id} texto={a.nombre} icono={a.icono} activa={area === a.id} onPress={() => setArea(a.id)} />)}</Fila>
       {orig && <Boton tipo="peligro" texto="Borrar meta" onPress={() => { borrarMeta(orig.id); nav.navigate('Tabs'); }} />}
