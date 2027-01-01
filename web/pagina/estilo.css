@@ -90,8 +90,8 @@ html:not(.js) .mandos { display: none; }
 .piezas dd { margin: 0; color: var(--suave); }
 @media (min-width: 700px) { .piezas div { grid-template-columns: 240px 1fr; } }
 
-footer { padding: 40px var(--lado) 56px; display: grid; gap: 22px; color: var(--suave); }
-footer a { display: inline-block; margin-right: 24px; }
+footer { padding: 40px var(--lado) 56px; display: grid; gap: 22px; justify-items: center; text-align: center; text-wrap: balance; color: var(--suave); }
+footer a { display: inline-block; margin: 0 12px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .paisaje img { transform: none !important; } }
 
